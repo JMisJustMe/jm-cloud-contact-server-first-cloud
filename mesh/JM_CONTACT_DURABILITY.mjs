@@ -1,0 +1,1 @@
+export {fromEnvironment} from '../JM_CONTACT_DURABILITY.mjs';
