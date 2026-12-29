@@ -65,7 +65,7 @@ export function fromEnvironment(env=process.env,{namespace='jm-cloud-contact-v05
 export function bridgeQuery(env,namespace){
   const URL='https://jmisjustme-estate.pages.dev/api/owner/cloud-durability';
   const key=env.JM_CLOUD_D1_BRIDGE_KEY, endpoint=env.JM_CLOUD_D1_BRIDGE_URL;
-  if(endpoint!==URL || !/^[a-fA-F0-9]{64}$/.test(key||'') || !['jm-cloud-contact-v05','jm-service-mesh-v02'].includes(namespace))throw Error('durable bridge configuration invalid');
+  if(endpoint!==URL || !/^[a-fA-F0-9]{64}$/.test(key||'') || !['jm-cloud-contact-v05','jm-service-mesh-v02','jm-game-live-v03'].includes(namespace))throw Error('durable bridge configuration invalid');
   return async(sql,params)=>{
     let payload;
     if(sql==='CREATE TABLE IF NOT EXISTS jm_contact_snapshot_v1 (slot TEXT PRIMARY KEY, revision INTEGER NOT NULL CHECK(revision>0), envelope TEXT NOT NULL)'&&params.length===0)payload={op:'init',slot:namespace};
